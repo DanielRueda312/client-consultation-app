@@ -81,9 +81,9 @@ const InputScreen = () => {
         if (result.status === 400) {
           setErrors({ general: 'Datos inválidos. Verifica la información ingresada.' });
         } else if (result.status === 404) {
-          setErrors({ general: 'Cliente no encontrado con los datos proporcionados.' });
-        } else if (result.status === 500) {
           setErrors({ general: 'Error interno del servidor. Intenta nuevamente.' });
+        } else if (result.status === 500) {
+          setErrors({ general: 'No se encontró cliente con dicha identificación.' });
         } else {
           setErrors({ general: result.error || 'Error al consultar el cliente.' });
         }
@@ -130,7 +130,7 @@ const InputScreen = () => {
               value={formatDocumentNumber(formData.documentNumber)}
               onChange={handleInputChange}
               placeholder="Ingrese el número de documento"
-              maxLength="11"
+              maxLength="15"
             />
             {errors.documentNumber && (
               <div className="error-message">{errors.documentNumber}</div>
@@ -166,3 +166,7 @@ const InputScreen = () => {
 };
 
 export default InputScreen;
+
+
+
+
